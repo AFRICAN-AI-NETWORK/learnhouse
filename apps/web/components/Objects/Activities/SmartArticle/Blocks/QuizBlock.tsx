@@ -196,7 +196,7 @@ export default function QuizBlock({
   }
 
   return (
-    <div className="w-full max-w-3xl py-6 space-y-12">
+    <div className="w-full max-w-3xl py-3 sm:py-6 space-y-6 sm:space-y-12">
       {questions.map((q: any, qIndex: number) => {
         const isSubmitted = submittedStatus[qIndex]
         const selectedOption = selectedOptions[qIndex]
@@ -205,9 +205,9 @@ export default function QuizBlock({
         return (
           <div
             key={qIndex}
-            className="quiz-question bg-white dark:bg-[#121212] border border-slate-200 dark:border-white/10 rounded-2xl p-6 sm:p-8 shadow-sm"
+            className="quiz-question bg-white dark:bg-[#121212] border border-slate-200 dark:border-white/10 rounded-2xl p-4 sm:p-8 shadow-sm"
           >
-            <div className="mb-6">
+            <div className="mb-5 sm:mb-6">
               <div className="flex items-center gap-2 mb-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider">
                   <HelpCircle size={13} />
@@ -217,12 +217,12 @@ export default function QuizBlock({
                     : ''}
                 </span>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed whitespace-pre-line">
+              <h3 className="text-base sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed whitespace-pre-line break-words">
                 {q.content || 'Select the correct answer:'}
               </h3>
             </div>
 
-            <div className="space-y-3 mb-6">
+            <div className="space-y-3 mb-5 sm:mb-6">
               {q.options.map((option: string, optIndex: number) => {
                 const letter = String.fromCharCode(65 + optIndex) // A, B, C...
 
@@ -231,14 +231,14 @@ export default function QuizBlock({
                     key={optIndex}
                     onClick={() => handleSelectOption(qIndex, optIndex)}
                     disabled={isSubmitted}
-                    className={`w-full flex items-center p-4 rounded-xl border transition-all duration-200 group text-left ${getOptionStyle(
+                    className={`w-full flex items-center p-3 sm:p-4 rounded-xl border transition-all duration-200 group text-left ${getOptionStyle(
                       qIndex,
                       optIndex,
                       correctOptionIndex
                     )}`}
                   >
                     <div
-                      className={`flex items-center justify-center w-8 h-8 rounded-lg mr-4 text-sm font-black transition-colors ${
+                      className={`flex items-center justify-center w-8 h-8 rounded-lg shrink-0 mr-3 sm:mr-4 text-sm font-black transition-colors ${
                         isSubmitted && optIndex === correctOptionIndex
                           ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
                           : isSubmitted &&
@@ -260,7 +260,7 @@ export default function QuizBlock({
                         letter
                       )}
                     </div>
-                    <span className="flex-1 text-base sm:text-lg font-medium leading-normal">
+                    <span className="flex-1 min-w-0 text-sm sm:text-base font-medium leading-normal break-words">
                       {option}
                     </span>
                   </button>
@@ -274,7 +274,7 @@ export default function QuizBlock({
                 disabled={
                   selectedOption === undefined || selectedOption === null
                 }
-                className={`flex items-center justify-center w-full sm:w-auto px-7 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-sm ${
+                className={`flex items-center justify-center w-full sm:w-auto min-h-[44px] px-7 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-sm ${
                   selectedOption !== undefined && selectedOption !== null
                     ? 'bg-blue-600 text-white hover:bg-blue-700 hover:scale-[1.01] shadow-blue-500/25 active:scale-95'
                     : 'bg-slate-100 dark:bg-white/5 text-slate-400 dark:text-zinc-500 cursor-not-allowed border border-slate-200 dark:border-white/5'

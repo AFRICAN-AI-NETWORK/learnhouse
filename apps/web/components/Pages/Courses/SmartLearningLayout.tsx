@@ -1,9 +1,9 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { getUriWithOrg } from '@services/config/config'
-import { Check, ChevronLeft, Menu } from 'lucide-react'
+import { Check, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 interface SmartLearningLayoutProps {
@@ -26,7 +26,18 @@ export default function SmartLearningLayout({
   fullWidth = false,
 }: SmartLearningLayoutProps) {
   const { t } = useTranslation()
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true)
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+
+  useEffect(() => {
+    if (!isSidebarOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsSidebarOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isSidebarOpen])
 
   const cleanActivityUuid = (uuid: string) => uuid?.replace('activity_', '')
   const currentCleanActivityUuid = currentActivityUuid
@@ -37,8 +48,8 @@ export default function SmartLearningLayout({
     <div className="flex flex-1 min-h-0 w-full bg-[#f8fafc]">
       {/* Left Sidebar - Curriculum */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-80 transform border-r border-gray-200 bg-white transition-transform duration-300 ease-in-out lg:static lg:block ${
-          isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:hidden'
+        className={`fixed inset-y-0 left-0 z-[60] w-[85vw] max-w-80 transform border-r border-gray-200 bg-white shadow-xl transition-transform duration-300 ease-in-out lg:static lg:z-auto lg:w-80 lg:max-w-none lg:translate-x-0 lg:shadow-none lg:block ${
+          isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div className="flex h-full flex-col">
@@ -48,10 +59,12 @@ export default function SmartLearningLayout({
               {course?.name}
             </h2>
             <button
+              type="button"
               onClick={() => setIsSidebarOpen(false)}
-              className="rounded-md p-2 text-gray-500 hover:bg-gray-100 lg:hidden"
+              aria-label="Close curriculum sidebar"
+              className="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
             >
-              <ChevronLeft size={20} />
+              <PanelLeftClose size={20} />
             </button>
           </div>
 
@@ -91,6 +104,7 @@ export default function SmartLearningLayout({
                               activity.activity_uuid
                             )}`
                           )}
+                          onClick={() => setIsSidebarOpen(false)}
                           className={`group flex items-center gap-3 px-5 py-2.5 text-sm transition-colors ${
                             isActive
                               ? 'bg-blue-50 border-r-4 border-blue-600 text-blue-700 font-semibold'
@@ -131,12 +145,23 @@ export default function SmartLearningLayout({
       {/* Main Content Area */}
       <main className="flex min-w-0 flex-1 flex-col min-h-0">
         {/* Mobile Header Toggle */}
-        <div className="flex items-center gap-4 border-b border-gray-200 bg-white px-4 py-3 lg:hidden">
+        <div className="flex items-center gap-3 border-b border-gray-200 bg-white px-4 py-2 lg:hidden">
           <button
-            onClick={() => setIsSidebarOpen(true)}
-            className="rounded-md p-2 text-gray-500 hover:bg-gray-100"
+            type="button"
+            onClick={() => setIsSidebarOpen((prev) => !prev)}
+            aria-expanded={isSidebarOpen}
+            aria-label={
+              isSidebarOpen
+                ? 'Close curriculum sidebar'
+                : 'Open curriculum sidebar'
+            }
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
           >
-            <Menu size={20} />
+            {isSidebarOpen ? (
+              <PanelLeftClose size={20} />
+            ) : (
+              <PanelLeftOpen size={20} />
+            )}
           </button>
           <span className="text-sm font-semibold text-gray-900">
             Curriculum
@@ -173,7 +198,7 @@ export default function SmartLearningLayout({
       {/* Overlay for mobile sidebar */}
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-gray-900/50 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-[55] bg-gray-900/50 backdrop-blur-sm lg:hidden"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}

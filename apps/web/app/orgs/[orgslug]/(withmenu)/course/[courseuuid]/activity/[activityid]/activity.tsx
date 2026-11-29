@@ -1556,7 +1556,7 @@ function ActivityClient(props: ActivityClientProps) {
                                             ? 'bg-transparent shadow-none md:rounded-lg md:border md:border-slate-200 md:bg-white md:shadow-sm md:dark:border-white/8 md:dark:bg-[#13131a]'
                                             : activity.activity_type ===
                                                 'TYPE_SMART_ARTICLE'
-                                              ? 'bg-transparent shadow-none'
+                                              ? 'bg-transparent shadow-none flex-1 flex flex-col min-h-0 h-full w-full'
                                               : 'rounded-lg border border-slate-200 bg-white shadow-sm dark:border-white/8 dark:bg-[#13131a]'
                                         }`}
                                       >
@@ -1567,7 +1567,7 @@ function ActivityClient(props: ActivityClientProps) {
                                               ? 'max-w-5xl'
                                               : activity.activity_type ===
                                                   'TYPE_SMART_ARTICLE'
-                                                ? 'max-w-full'
+                                                ? 'max-w-full w-full flex-1 flex flex-col min-h-0 h-full'
                                                 : 'max-w-6xl'
                                           }`}
                                           style={{
